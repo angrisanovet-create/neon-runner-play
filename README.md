@@ -6,7 +6,8 @@ Angrisano, correndo por Belo Horizonte.
 **Jogue:** https://angrisanovet-create.github.io/neon-runner-play/
 
 Você corre pela Avenida Antônio Carlos, passa pela UFMG e chega à Lagoa da
-Pampulha. Os ônibus do MOVE atravessam a pista.
+Pampulha e à Serra do Curral. Dá para correr em cima dos ônibus do MOVE, e cada
+fenda atravessada troca o herói. Os botões de seta ficam em Configurações.
 
 Feito em Godot 4.7. Este repositório contém apenas os arquivos compilados.
 
