@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Pagina do jogo na web: a padrao do Godot 4.7 em portugues, com porcentagem, icone na tela
+     inicial e o aviso de virar o celular. O export troca os nomes que comecam com cifrao. -->
+<html lang="pt-BR">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Angri & Sano: BH Run</title>
+		<meta name="description" content="Corra por Belo Horizonte com Angri e Sano: desvie dos ônibus, atravesse as fendas e cuide dos pets.">
+		<meta name="theme-color" content="#034644">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-title" content="BH Run">
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -13,7 +20,7 @@ html, body, #canvas {
 
 body {
 	color: white;
-	background-color: black;
+	background-color: #012A29;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -89,29 +96,107 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+
+#carregando {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: calc(10% - 36px);
+	text-align: center;
+	font: 700 18px/1.3 system-ui, sans-serif;
+	color: #FFF6DE;
+	text-shadow: 0 2px 0 #012A29, 0 0 6px #012A29;
+}
+
+#status-progress {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 22px;
+	border: 4px solid #4A2512;
+	border-radius: 14px;
+	background: #012A29;
+	overflow: hidden;
+}
+#status-progress::-webkit-progress-bar { background: #012A29; }
+#status-progress::-webkit-progress-value { background: #FFC83D; }
+#status-progress::-moz-progress-bar { background: #FFC83D; }
+
+/* O jogo e' so' em pe'. Com o celular deitado, este aviso cobre tudo. */
+#deitado {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 5;
+	background: #034644;
+	color: #FFF6DE;
+	font: 700 22px/1.35 system-ui, sans-serif;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	text-align: center;
+}
+#deitado i {
+	width: 46px;
+	height: 80px;
+	border: 5px solid #FFC83D;
+	border-radius: 11px;
+	animation: vira 2.4s ease-in-out infinite;
+}
+@keyframes vira {
+	0%, 25% { transform: rotate(-90deg); }
+	60%, 100% { transform: rotate(0deg); }
+}
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 560px) {
+	#deitado { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#deitado i { animation: none; }
+}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>#status-progress{-webkit-appearance:none;appearance:none;height:22px;border:4px solid #4A2512;border-radius:14px;background:#012A29;overflow:hidden}#status-progress::-webkit-progress-bar{background:#012A29}#status-progress::-webkit-progress-value{background:#FFC83D}#status-progress::-moz-progress-bar{background:#FFC83D}</style>
+
 	</head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			Este navegador não consegue abrir o jogo.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			Ligue o JavaScript do navegador para jogar.
 		</noscript>
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
+			<div id="carregando"></div>
 			<div id="status-notice"></div>
 		</div>
 
+		<div id="deitado"><i></i><span>Vire o celular em pé para correr</span></div>
+
+		<script>
+// O manifesto nasce aqui, com endereco completo: assim ele acompanha a pagina em qualquer pasta.
+(function () {
+	const aqui = (arquivo) => new URL(arquivo, location.href.split(/[?#]/)[0]).href;
+	const manifesto = {
+		name: 'Angri & Sano: BH Run', short_name: 'BH Run', lang: 'pt-BR',
+		start_url: aqui('.'), scope: aqui('.'), id: aqui('.'),
+		display: 'standalone', orientation: 'portrait',
+		background_color: '#034644', theme_color: '#034644',
+		icons: [{ src: aqui('index.icon.png'), sizes: '256x256', type: 'image/png' }],
+	};
+	const link = document.createElement('link');
+	link.rel = 'manifest';
+	link.href = URL.createObjectURL(new Blob([JSON.stringify(manifesto)], { type: 'application/manifest+json' }));
+	document.head.appendChild(link);
+}());
+		</script>
+
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-314ed32a75.pck":17659380,"index.wasm":27922276},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-314ed32a75.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-e70410d8b7.pck":16392096,"index.wasm":27922276},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-e70410d8b7.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -119,6 +204,7 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const carregando = document.getElementById('carregando');
 
 	let initializing = true;
 	let statusMode = '';
@@ -134,6 +220,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 		statusOverlay.style.visibility = 'visible';
 		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		carregando.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -149,15 +236,9 @@ const engine = new Engine(GODOT_CONFIG);
 		});
 	}
 
-	function displayFailureNotice(err) {
+	function displayFailureNotice(err, aviso) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
+		setStatusNotice(aviso || 'O jogo não abriu.\nConfira a internet e recarregue a página.');
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -194,8 +275,8 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			displayFailureNotice(missing.join('\n'),
+				'Este navegador não consegue abrir o jogo.\nAtualize o navegador ou abra no Chrome ou no Safari.');
 		}
 	} else {
 		setStatusMode('progress');
@@ -204,9 +285,13 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					// Baixado tudo, o jogo ainda leva uns segundos montando.
+					carregando.textContent = current < total
+						? 'Carregando ' + Math.floor(100 * current / total) + '%' : 'Abrindo…';
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
+					carregando.textContent = 'Carregando…';
 				}
 			},
 		}).then(() => {
